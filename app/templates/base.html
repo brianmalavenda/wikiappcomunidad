@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{{ site_title }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<header class="top">
+  <button class="icon menu" data-act="menu" aria-label="Abrir el índice">☰</button>
+  <a class="brand" href="/">{{ site_title }}</a>
+  <nav class="topics" aria-label="Temas">
+    {% for x in topics %}<a href="/t/{{ x.slug }}/" {% if x.slug == current_topic %}aria-current="page"{% endif %}>{{ x.titulo }}</a>{% endfor %}
+  </nav>
+  <form class="find" action="/buscar" role="search">
+    <input name="q" type="search" placeholder="Buscar en las notas" aria-label="Buscar" value="{{ q|default('') }}">
+    {% if current_topic %}<input type="hidden" name="tema" value="{{ current_topic }}">{% endif %}
+  </form>
+  <button class="icon" data-act="theme" aria-label="Cambiar tema claro u oscuro">◐</button>
+</header>
+{% block body %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ t.titulo }}{% endblock %}
+{% block body %}
+<main class="home feed">
+  <p class="crumb"><a href="/">Inicio</a> / {{ t.titulo }}</p>
+  <h1>{{ t.titulo }}</h1>
+  {% if t.descripcion %}<p class="lede">{{ t.descripcion }}</p>{% endif %}
+  {% if tags %}<p class="tags"><a class="chip {{ 'on' if not tag }}" href="/t/{{ t.slug }}/">Todas</a>
+    {% for g in tags %}<a class="chip {{ 'on' if g == tag }}" href="/t/{{ t.slug }}/?tag={{ g }}">{{ g }}</a>{% endfor %}</p>{% endif %}
+  <ul class="shelves">
+  {% for n in notes %}
+    <li class="shelf noticias">
+      <a class="shelf-title" href="/t/{{ t.slug }}/{{ n.slug }}">{{ n.title }}</a>
+      <p class="shelf-meta">{% if n.fecha %}<span>{{ n.fecha }}</span>{% endif %}{% if n.autor %}<span>{{ n.autor }}</span>{% endif %}
+        {% if n.fuente %}<span>Fuente: {{ n.fuente }}</span>{% endif %}</p>
+      {% if n.excerpt %}<p class="shelf-desc">{{ n.excerpt }}</p>{% endif %}
+    </li>
+  {% else %}<li class="empty">No hay notas para mostrar.</li>{% endfor %}
+  </ul>
+</main>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Buscar · {{ site_title }}{% endblock %}
+{% block body %}
+<main class="home">
+  <h1>Resultados{% if q %} para “{{ q }}”{% endif %}</h1>
+  {% if tema %}<p class="lede">Dentro del tema actual. <a href="/buscar?q={{ q|urlencode }}">Buscar en todos los temas</a></p>{% endif %}
+  <ul class="shelves">
+  {% for r in results %}
+    <li class="shelf wiki"><a class="shelf-title" href="/t/{{ r.topic }}/{{ r.slug }}">{{ r.title }}</a>
+      <p class="shelf-meta"><span>{{ r.topic_title }}</span></p><p class="shelf-desc">{{ r.snip }}</p></li>
+  {% else %}<li class="empty">{{ 'No se encontró nada. Probá con otras palabras.' if q else 'Escribí algo para buscar.' }}</li>{% endfor %}
+  </ul>
+</main>
+{% endblock %}

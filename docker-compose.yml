@@ -1,0 +1,19 @@
+services:
+  wiki:
+    image: TU_USUARIO_DOCKERHUB/wiki-app:0.1.0     # o "build: ." para construir en el servidor
+    container_name: wiki-app
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "192.168.30.30:8000:8000"                  # IP del servidor; con NGINX delante: 127.0.0.1:8000:8000
+    volumes:
+      - wiki-data:/data                            # clon del vault + índice SQLite
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  wiki-data:

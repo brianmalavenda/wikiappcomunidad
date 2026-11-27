@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ n.title if n else t.titulo }} · {{ t.titulo }}{% endblock %}
+{% block body %}
+<div class="wiki">
+  <aside class="side" id="side">
+    <a class="side-topic" href="/t/{{ t.slug }}/">{{ t.titulo }}</a>
+    {% for folder, items in tree %}
+      {% if folder %}<p class="side-folder">{{ folder.split('/')[-1] }}</p>{% endif %}
+      {% for x in items %}
+        <a href="/t/{{ t.slug }}/{{ x.slug }}" {% if n and x.slug == n.slug %}class="on"{% endif %}>{{ x.title }}</a>
+        {% if n and x.slug == n.slug %}{% for h in toc %}<a class="sub l{{ h.level }}" href="#{{ h.anchor }}">{{ h.text }}</a>{% endfor %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+  </aside>
+  <main class="doc">
+  {% if n %}
+    <p class="crumb"><a href="/">Inicio</a> / <a href="/t/{{ t.slug }}/">{{ t.titulo }}</a>{% if n.folder %} / {{ n.folder }}{% endif %}</p>
+    {% if n.tags %}<p class="tags">{% for g in n.tags %}<span class="chip">{{ g }}</span>{% endfor %}</p>{% endif %}
+    <article class="md">{{ n.html|safe }}</article>
+    {% if backlinks %}<p class="backlinks">Enlazada desde:
+      {% for b in backlinks %}<a href="/t/{{ b.topic }}/{{ b.slug }}">{{ b.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    <nav class="pn">
+      <span>{% if prev %}<a href="/t/{{ prev.topic }}/{{ prev.slug }}">← {{ prev.title }}</a>{% endif %}</span>
+      <span>{% if next %}<a href="/t/{{ next.topic }}/{{ next.slug }}">{{ next.title }} →</a>{% endif %}</span>
+    </nav>
+  {% else %}
+    <h1>{{ t.titulo }}</h1><p class="empty">Este tema todavía no tiene notas en la carpeta <code>{{ t.carpeta }}</code>.</p>
+  {% endif %}
+  </main>
+</div>
+{% endblock %}

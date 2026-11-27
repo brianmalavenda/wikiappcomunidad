@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="home">
+  <h1>{{ site_title }}</h1>
+  <p class="lede">{{ site_tagline }}</p>
+  <form class="bigfind" action="/buscar" role="search">
+    <input name="q" type="search" placeholder="Buscar en todos los temas" aria-label="Buscar en todos los temas">
+    <button type="submit">Buscar</button>
+  </form>
+  {% if items %}
+  <ul class="shelves">
+    {% for x in items %}
+    <li class="shelf {{ x.tipo }}">
+      <a class="shelf-title" href="/t/{{ x.slug }}/">{{ x.titulo }}</a>
+      <p class="shelf-desc">{{ x.descripcion }}</p>
+      <p class="shelf-meta"><span>{{ x.n_notas }} {{ 'nota' if x.n_notas == 1 else 'notas' }}</span>
+        <span>{{ 'Cronología de notas' if x.tipo == 'noticias' else 'Mini-wiki' }}</span>
+        {% if x.actualizado %}<span>Última: {{ x.actualizado }}</span>{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">Todavía no hay temas. Definí tus temas en <code>.wiki/topics.yaml</code> dentro del vault y sincronizá.</p>
+  {% endif %}
+</main>
+{% endblock %}
